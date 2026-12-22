@@ -1,27 +1,28 @@
 <!DOCTYPE html>
-<html lang="my">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Happy 9th Birthday, Little Bro!</title>
+    <title>Happy Birthday · 11 Years</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Padauk:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Padauk:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     colors: {
-                        softCream: '#FFF9F0',
-                        candyPink: '#FF8FAB',
-                        skyBreeze: '#8ECAE6',
-                        sunnyYellow: '#FFD166',
-                        mintPop: '#A8E6CF',
-                        chocoText: '#4A3525'
+                        tasmBg: '#070B14',
+                        tasmPanel: '#0E1626',
+                        tasmCrimson: '#E11D48',
+                        tasmBlue: '#0EA5E9',
+                        tasmText: '#F1F5F9',
+                        tasmMuted: '#94A3B8'
                     },
                     fontFamily: {
-                        cute: ['Fredoka', 'sans-serif'],
+                        sans: ['Plus Jakarta Sans', 'Padauk', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
                         padauk: ['Padauk', 'sans-serif']
                     }
                 }
@@ -29,157 +30,187 @@
         }
     </script>
 </head>
-<body class="min-h-screen bg-[#FFF9F0] text-[#4A3525] font-padauk">
+<body class="min-h-screen tasm-bg text-[#F1F5F9] font-padauk selection:bg-[#E11D48] selection:text-white">
 
-    <!-- Top Navigation Bar (အပေါ်ဆုံးမှာ အမြဲမြင်ရမည် - z-[60]) -->
-    <nav class="sticky top-0 z-[60] bg-white/95 backdrop-blur-md border-b-2 border-[#FFE5EC] shadow-sm">
-        <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
-            <span class="font-cute font-bold text-xl text-[#FF6B9D]">Little Bro · 9Y</span>
-            <div class="flex items-center gap-3">
-                <button type="button" id="nav-home" onclick="showSection('home')" class="nav-btn active-nav px-5 py-2 rounded-full font-cute font-bold text-sm transition cursor-pointer">
+    <!-- Background Audio (put a valid MP3/M4A file in project root) -->
+    <audio id="bg-music" loop preload="metadata"></audio>
+
+    <!-- Top Navigation Bar -->
+    <nav class="sticky top-0 z-[60] bg-[#070B14]/90 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#E11D48] shadow-[0_0_12px_#E11D48]"></span>
+                <span class="font-display font-bold text-base sm:text-lg tracking-wide text-white">
+                    11 YEARS <span class="text-[#0EA5E9]">//</span> BIRTHDAY
+                </span>
+            </div>
+
+            <div class="flex items-center gap-2 sm:gap-3">
+                <button type="button" id="nav-home" onclick="showSection('home')" class="nav-btn active-nav px-4 sm:px-5 py-2 rounded-lg font-display font-bold text-xs sm:text-sm transition cursor-pointer">
                     Home
                 </button>
-                <button type="button" id="nav-age" onclick="showSection('age')" class="nav-btn px-5 py-2 rounded-full font-cute font-bold text-sm transition cursor-pointer">
-                    Age (1–9)
+                <button type="button" id="nav-memory" onclick="showSection('memory')" class="nav-btn px-4 sm:px-5 py-2 rounded-lg font-display font-bold text-xs sm:text-sm transition cursor-pointer">
+                    Memory
+                </button>
+                <button type="button" id="music-toggle" onclick="toggleMusic()" class="px-3.5 py-2 rounded-lg bg-[#0EA5E9]/15 hover:bg-[#0EA5E9]/25 border border-[#0EA5E9]/40 text-[#7DD3FC] font-display font-bold text-xs sm:text-sm transition cursor-pointer flex items-center gap-1.5">
+                    <span id="music-icon">♪</span>
+                    <span id="music-label" class="hidden sm:inline">Music</span>
                 </button>
             </div>
         </div>
     </nav>
 
-    <!-- Cute Welcome Cover -->
-    <div id="welcome-gate" class="fixed inset-0 pt-16 z-50 flex items-center justify-center bg-gradient-to-br from-[#FFE5EC] via-[#FFF9F0] to-[#E0F4FF] p-6 transition-opacity duration-500">
-        <div class="max-w-md w-full bg-white/95 p-8 rounded-[2rem] border-4 border-[#FFD166] text-center shadow-xl">
-            <div class="inline-block px-4 py-1 rounded-full bg-[#FFE5EC] text-[#FF5D8F] font-cute text-sm font-bold mb-4">
-                LEVEL 9 UNLOCKED
-            </div>
-            <h1 class="font-cute text-4xl font-bold text-[#4A3525] mb-2">Happy Birthday my little brother!</h1>
-            <p class="text-lg font-bold text-[#FF6B9D] mb-6">ချစ်ညီလေးဖိုးသားရဲ့ ၉ နှစ်ပြည့် မွေးနေ့လေး</p>
-            <p class="text-sm text-[#6D5443] mb-8 leading-relaxed">
-                ၁ နှစ်သားလေးကနေ အခု ၉ နှစ်အရွယ်အထိ ချစ်စရာ အမှတ်တရလေးတွေကို ကြည့်ဖို့ အဆင်သင့်ပဲလား?
+    <!-- Welcome Gate -->
+    <div id="welcome-gate" class="fixed inset-0 pt-16 z-50 flex items-center justify-center bg-[#070B14]/95 backdrop-blur-sm p-6">
+        <div class="max-w-md w-full tasm-card p-8 sm:p-10 rounded-2xl text-center relative overflow-hidden">
+            <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-[#E11D48] via-[#0EA5E9] to-[#E11D48]"></div>
+            <span class="inline-block px-3.5 py-1 rounded bg-[#E11D48]/15 border border-[#E11D48]/40 text-[#FDA4AF] font-display text-xs font-bold tracking-widest uppercase mb-4">
+                Since 6th Grade · 11 Years
+            </span>
+            <h1 class="font-display text-3xl sm:text-4xl font-bold text-white mb-2 tracking-tight">
+                Happy Birthday
+            </h1>
+            <p class="text-sm font-semibold text-[#38BDF8] mb-5">
+                Day One · 11 Years Strong
             </p>
-            <button type="button" onclick="enterCuteSite()" class="w-full py-3.5 rounded-full bg-[#FF8FAB] hover:bg-[#FB6F92] text-white font-cute font-bold text-lg shadow-md hover:scale-105 transition duration-300 cursor-pointer">
-                Let's Go!
+            <p class="text-sm text-[#94A3B8] mb-8 leading-relaxed">
+                Eleven years of friendship, zero fake energy. Wishing you a solid year ahead.
+            </p>
+            <button type="button" onclick="enterSiteWithMusic()" class="w-full py-3.5 rounded-xl bg-[#E11D48] hover:bg-[#BE123C] text-white font-display font-bold text-base shadow-[0_0_24px_rgba(225,29,72,0.45)] hover:scale-[1.01] transition cursor-pointer">
+                Step In ♪
             </button>
         </div>
     </div>
 
-    <!-- Main Site -->
-    <div id="cute-main" class="hidden">
+    <!-- Main Content -->
+    <div id="main-app" class="hidden">
 
         <!-- HOME SECTION -->
         <section id="section-home" class="max-w-5xl mx-auto px-4 py-12">
-            <div class="bg-white rounded-[2rem] p-8 sm:p-12 border-4 border-[#E0F4FF] shadow-md text-center mb-10">
-                <span class="inline-block px-4 py-1 rounded-full bg-[#E0F4FF] text-[#219EBC] font-cute text-xs font-bold uppercase tracking-wider mb-3">
-                    9th Birthday Special
+            <div class="tasm-card rounded-2xl p-8 sm:p-12 text-center mb-10 relative overflow-hidden">
+                <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-[#0EA5E9] via-[#E11D48] to-[#0EA5E9]"></div>
+                <span class="inline-block px-3.5 py-1 rounded bg-[#0EA5E9]/15 border border-[#0EA5E9]/35 text-[#7DD3FC] font-display text-xs font-bold uppercase tracking-widest mb-3">
+                    11 Years Together
                 </span>
-                <h2 class="font-cute text-3xl sm:text-5xl font-bold text-[#4A3525] mb-3">
-                    Happy 9th Birthday, ညီလေး!
+                <h2 class="font-display text-3xl sm:text-5xl font-bold text-white mb-4 tracking-tight">
+                    Happy Birthday, Best Friend
                 </h2>
-                <p class="text-[#6D5443] max-w-2xl mx-auto leading-relaxed mb-8">
-                    နေ့ရက်တိုင်း ပျော်ရွှင်စွာ ပြေးလွှားဆော့ကစားရင်း ဉာဏ်ရည်ထက်မြက်ပြီး ကျန်းမာပျော်ရွှင်တဲ့ ၉ နှစ်သားလေး ဖြစ်ပါစေနော်။ အပေါ်က <strong class="text-[#FF6B9D]">Age (1–9)</strong> ကို နှိပ်ပြီး ၁ နှစ်ကနေ ၉ နှစ်အထိ အမှတ်တရလေးတွေကို ကြည့်လို့ရပါတယ်။
+                <p class="text-[#CBD5E1] max-w-2xl mx-auto leading-relaxed text-base sm:text-lg mb-8">
+                    You are more than a best friend to me. Not like a brother, just my soulmate. You know everything about me—the secrets nobody else knows, my family problems, and my love life. You are truly irreplaceable.
                 </p>
-                <button type="button" onclick="showSection('age')" class="px-8 py-3 rounded-full bg-[#FFD166] hover:bg-[#FFC43D] text-[#4A3525] font-cute font-bold shadow transition hover:scale-105 cursor-pointer">
-                    Open Age 1–9 Timeline
+                <button type="button" onclick="showSection('memory')" class="px-8 py-3.5 rounded-xl bg-[#E11D48] hover:bg-[#BE123C] text-white font-display font-bold text-sm sm:text-base shadow-[0_0_20px_rgba(225,29,72,0.35)] transition hover:scale-[1.02] cursor-pointer">
+                    Open Memory Section →
                 </button>
             </div>
 
-            <!-- Cute Wish Cards -->
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <!-- Wish 1 -->
-                <div class="wish-card wish-pink relative overflow-hidden p-7 rounded-[2rem] border-2 border-[#FF8FAB]/50 shadow-sm">
-                    <div class="flex items-center justify-between mb-4">
-                        <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/90 text-[#FF5D8F] font-cute font-bold text-xs shadow-sm">
-                            <span>★</span> Big Wish I
-                        </span>
-                        <span class="text-xs font-cute font-bold text-[#FF6B9D]/80 bg-white/70 px-2.5 py-0.5 rounded-full">01</span>
-                    </div>
-                    <p class="text-[15px] text-[#4A3525] leading-relaxed font-medium">
-                        ကျောင်းစာတွေမှာလည်း ထူးချွန်ပြီး ကိုယ်ဝါသနာပါတဲ့ အရာလေးတွေကို ပျော်ပျော်ရွှင်ရွှင် လုပ်နိုင်ပါစေ။
+                <div class="story-card tasm-card p-7 rounded-2xl">
+                    <span class="inline-block px-3 py-1 rounded bg-[#0EA5E9]/15 text-[#7DD3FC] font-display font-bold text-xs mb-4">
+                        11 YEARS · 1 FIGHT
+                    </span>
+                    <h3 class="font-display font-bold text-lg text-white mb-2">From 6th Grade to Today</h3>
+                    <p class="text-sm text-[#94A3B8] leading-relaxed">
+                        In 11 years of friendship, we have only had one fight. No matter how much time passes, our understanding stays solid.
                     </p>
-                    <div class="mt-5 flex items-center gap-1.5 text-xs font-cute text-[#FF5D8F]">
-                        <span class="w-2 h-2 rounded-full bg-[#FF8FAB]"></span>
-                        <span class="w-2 h-2 rounded-full bg-[#FFD166]"></span>
-                        <span class="w-2 h-2 rounded-full bg-[#8ECAE6]"></span>
-                    </div>
                 </div>
 
-                <!-- Wish 2 -->
-                <div class="wish-card wish-sky relative overflow-hidden p-7 rounded-[2rem] border-2 border-[#8ECAE6]/60 shadow-sm">
-                    <div class="flex items-center justify-between mb-4">
-                        <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/90 text-[#1D8AA8] font-cute font-bold text-xs shadow-sm">
-                            <span>✦</span> Big Wish II
-                        </span>
-                        <span class="text-xs font-cute font-bold text-[#219EBC]/80 bg-white/70 px-2.5 py-0.5 rounded-full">02</span>
-                    </div>
-                    <p class="text-[15px] text-[#4A3525] leading-relaxed font-medium">
-                        အမြဲတမ်း ရယ်မောပျော်ရွှင်နေပြီး အစားအသောက်လည်း ညီညွတ်မျှတစွာ စားပြီး ကျန်းမာသန်စွမ်းပါစေ။
+                <div class="story-card tasm-card p-7 rounded-2xl">
+                    <span class="inline-block px-3 py-1 rounded bg-[#E11D48]/15 text-[#FDA4AF] font-display font-bold text-xs mb-4">
+                        ALWAYS BACKING ME
+                    </span>
+                    <h3 class="font-display font-bold text-lg text-white mb-2">Zero Hesitation</h3>
+                    <p class="text-sm text-[#94A3B8] leading-relaxed">
+                        Whenever I ask for something, you always say yes and back me up. One of the two people I can never lose.
                     </p>
-                    <div class="mt-5 flex items-center gap-1.5 text-xs font-cute text-[#219EBC]">
-                        <span class="w-2 h-2 rounded-full bg-[#8ECAE6]"></span>
-                        <span class="w-2 h-2 rounded-full bg-[#A8E6CF]"></span>
-                        <span class="w-2 h-2 rounded-full bg-[#FFD166]"></span>
-                    </div>
                 </div>
 
-                <!-- Wish 3 -->
-                <div class="wish-card wish-sun relative overflow-hidden p-7 rounded-[2rem] border-2 border-[#FFD166]/70 shadow-sm">
-                    <div class="flex items-center justify-between mb-4">
-                        <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/90 text-[#C98A00] font-cute font-bold text-xs shadow-sm">
-                            <span>♥</span> Big Wish III
-                        </span>
-                        <span class="text-xs font-cute font-bold text-[#D4960A]/80 bg-white/70 px-2.5 py-0.5 rounded-full">03</span>
-                    </div>
-                    <p class="text-[15px] text-[#4A3525] leading-relaxed font-medium">
-                        အစ်ကို့အတွက် အမြဲချစ်စရာကောင်းတဲ့ ညီလေးအဖြစ် ကြီးပြင်းလာတာ မြင်ရတာ အရမ်းပျော်ပါတယ်။ အစ်ကို့ရဲ့ အပျော်ရွှင်ဆုံး အမှတ်တရတွေထဲမှာ ညီလေး ကြီးပြင်းလာတာကို မြင်ရတာလည်း အမြဲပါဝင်နေပါတယ်။
+                <div class="story-card tasm-card p-7 rounded-2xl">
+                    <span class="inline-block px-3 py-1 rounded bg-white/10 text-[#E2E8F0] font-display font-bold text-xs mb-4">
+                        BIRTHDAY WISH
+                    </span>
+                    <h3 class="font-display font-bold text-lg text-white mb-2">Wishing You the Best</h3>
+                    <p class="text-sm text-[#94A3B8] leading-relaxed">
+                        Happy birthday. Stay healthy, stay sharp, and hit every goal this year. Here is to many more years ahead.
                     </p>
-                    <div class="mt-5 flex items-center gap-1.5 text-xs font-cute text-[#E09F1F]">
-                        <span class="w-2 h-2 rounded-full bg-[#FFD166]"></span>
-                        <span class="w-2 h-2 rounded-full bg-[#FF8FAB]"></span>
-                        <span class="w-2 h-2 rounded-full bg-[#A8E6CF]"></span>
-                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- AGE SECTION (1 TO 9 SELECTOR + DETAIL CARD) -->
-        <section id="section-age" class="hidden max-w-5xl mx-auto px-4 py-12">
+        <!-- MEMORY SECTION -->
+        <section id="section-memory" class="hidden max-w-5xl mx-auto px-4 py-12">
             <div class="text-center mb-8">
-                <h2 class="font-cute text-3xl sm:text-4xl font-bold text-[#4A3525] mb-2">
-                    Growth Journey (Age 1 – 9)
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mb-2">
+                    Memories
                 </h2>
-                <p class="text-sm text-[#6D5443]">အသက် ၁ နှစ်ကနေ ၉ နှစ်အထိ နံပါတ်လေးတွေကို နှိပ်ပြီး ကြည့်ရှုပါ</p>
+                <p class="text-sm text-[#94A3B8]">Section ရွေးပြီး Next နဲ့ ပုံ ၅ ပုံစီ ကြည့်ပါ။</p>
             </div>
 
-            <!-- 1 to 9 Buttons Grid -->
-            <div id="age-buttons" class="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-9 gap-3 mb-10"></div>
+            <div id="category-tabs" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2.5 mb-8"></div>
 
-            <!-- Selected Age Detail Card -->
-            <div id="age-detail-card" class="bg-white rounded-[2rem] border-4 border-[#FFD166] p-6 sm:p-10 shadow-lg transition-all duration-300">
+            <div class="tasm-card rounded-2xl p-6 sm:p-10">
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
-                    <div class="rounded-[1.5rem] overflow-hidden border-2 border-[#FFE5EC] bg-[#FFF9F0] h-64 sm:h-80">
-                        <img id="age-img" src="1.jpg" alt="Age Memory" class="w-full h-full object-cover">
+
+                    <!-- Full Photo Frame -->
+                    <div class="relative rounded-xl overflow-hidden border border-white/15 bg-[#05080F] h-80 sm:h-[430px] flex items-center justify-center">
+                        <img id="memory-img" src="" alt="Memory Photo" class="w-full h-full object-contain transition-opacity duration-300">
+                        <span id="photo-badge" class="absolute top-3 right-3 px-3 py-1 rounded bg-[#070B14]/85 border border-white/15 text-white font-display text-xs font-bold">
+                            1 / 5
+                        </span>
                     </div>
 
-                    <div class="text-left space-y-4">
-                        <span id="age-badge" class="inline-block px-4 py-1 rounded-full bg-[#FFE5EC] text-[#FF5D8F] font-cute font-bold text-sm">
-                            AGE 1
-                        </span>
-                        <h3 id="age-title" class="font-cute text-2xl sm:text-3xl font-bold text-[#4A3525]">
-                            1 Year Old · မျက်လုံးပြူးပြူးလေးနဲ့ စူးစမ်းနေသူ
-                        </h3>
-                        <p id="age-note" class="text-[#4A3525] leading-relaxed text-base">
-                            ကုတင်ပေါ်မှာ ခေါင်းထောင်ပြီး အရာရာကို စူးစမ်းကြည့်နေတဲ့ ချစ်စရာ ၁ နှစ်သားလေးရဲ့ ပထမဆုံး အမှတ်တရပါ။
-                        </p>
-                        <div class="pt-2 flex items-center justify-between border-t border-[#FFF0C2]">
-                            <button type="button" onclick="prevAge()" class="px-5 py-2 rounded-full bg-[#E0F4FF] hover:bg-[#BCE6FF] text-[#219EBC] font-cute font-bold text-sm transition cursor-pointer">
-                                Prev Age
+                    <!-- Caption + Quick Edit -->
+                    <div class="flex flex-col justify-between space-y-5">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <span id="category-label" class="inline-block px-3.5 py-1 rounded bg-[#0EA5E9]/15 border border-[#0EA5E9]/35 text-[#7DD3FC] font-display text-xs font-bold uppercase tracking-wider">
+                                    SNAP
+                                </span>
+                            </div>
+
+                            <h3 id="photo-title" class="text-2xl font-bold text-white mb-3">
+                                Snap #1
+                            </h3>
+                            <p id="photo-caption" class="text-[#CBD5E1] leading-relaxed text-base bg-[#070B14]/70 p-4 rounded-xl border border-white/10">
+                                Caption loading...
+                            </p>
+
+                            <!-- Quick Caption Editor -->
+                            <div class="mt-4 pt-4 border-t border-white/10 space-y-2.5">
+                                <div class="flex items-center justify-between">
+                                    <button type="button" onclick="toggleEditBox()" class="text-xs font-bold text-[#38BDF8] hover:underline cursor-pointer">
+                                        ✎ ဒီပုံရဲ့ စာသားပြင်မယ်
+                                    </button>
+                                    <span id="edit-saved-msg" class="text-xs text-emerald-400 hidden">Saved ✓</span>
+                                </div>
+
+                                <div id="edit-box" class="hidden space-y-2 bg-[#070B14]/80 p-3.5 rounded-xl border border-white/10">
+                                    <input id="edit-title-input" type="text" placeholder="ခေါင်းစဉ်" class="w-full px-3 py-2 rounded-lg bg-[#0E1626] border border-white/15 text-sm text-white focus:outline-none focus:border-[#0EA5E9]">
+                                    <textarea id="edit-caption-input" rows="3" placeholder="ဒီပုံအောက်မှာ ထည့်ချင်တဲ့ စာသား..." class="w-full px-3 py-2 rounded-lg bg-[#0E1626] border border-white/15 text-sm text-white focus:outline-none focus:border-[#0EA5E9]"></textarea>
+                                    <div class="flex items-center justify-end gap-2">
+                                        <button type="button" onclick="resetCaption()" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 text-xs text-[#CBD5E1] cursor-pointer">
+                                            Reset
+                                        </button>
+                                        <button type="button" onclick="saveCaption()" class="px-4 py-1.5 rounded-lg bg-[#0EA5E9] hover:bg-[#0284C7] text-xs font-bold text-white cursor-pointer">
+                                            Save Caption
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="photo-dots" class="flex items-center gap-2"></div>
+
+                        <div class="pt-3 flex items-center justify-between border-t border-white/10">
+                            <button type="button" onclick="prevSlide()" class="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white font-display font-bold text-sm transition cursor-pointer">
+                                ← Prev
                             </button>
-                            <span id="age-counter" class="font-cute text-sm font-bold text-[#6D5443]">1 / 9</span>
-                            <button type="button" onclick="nextAge()" class="px-5 py-2 rounded-full bg-[#FF8FAB] hover:bg-[#FB6F92] text-white font-cute font-bold text-sm transition cursor-pointer">
-                                Next Age
+                            <span id="slide-counter" class="font-display text-sm font-bold text-[#94A3B8]">Photo 1 of 5</span>
+                            <button type="button" onclick="nextSlide()" class="px-6 py-2.5 rounded-xl bg-[#E11D48] hover:bg-[#BE123C] text-white font-display font-bold text-sm transition cursor-pointer">
+                                Next →
                             </button>
                         </div>
                     </div>
+
                 </div>
             </div>
         </section>

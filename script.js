@@ -1,170 +1,323 @@
-const ageMemories = [
-    {
-        age: 1,
-        title: "1 Year Old · မျက်လုံးပြူးပြူးလေးနဲ့ စူးစမ်းနေသူ",
-        note: "သူ့ဘဘရဲ့ အိပ်ရာပေါ်မှာ ခေါင်းထောင်ပြီး အရာရာကို စူးစမ်းကြည့်နေတဲ့ ချစ်စရာ ၁ နှစ်သားလေးရဲ့ ပထမဆုံး အမှတ်တရပါ။"
+const STORAGE_KEY = "tasm_friend_captions_v2";
+
+const memoryData = {
+    snap: {
+        label: "Snap",
+        items: [
+            { imgBase: "1", title: "Snap #1", caption: "အမှတ်တမဲ့ ရိုက်ထားတဲ့ ပုံလေးတစ်ပုံ၊ ပြန်ကြည့်တိုင်း အမှတ်တရ ဖြစ်နေတုန်းပဲ။" },
+            { imgBase: "2", title: "Snap #2", caption: "ဒီပုံမြင်တိုင်း အလိုလို ပြုံးမိစေတယ်။" },
+            { imgBase: "3", title: "Snap #3", caption: "ကင်မရာထောင်လိုက်တာနဲ့ အဆင်သင့် ရိုက်ဖြစ်တဲ့ ပုံလေး။" },
+            { imgBase: "4", title: "Snap #4", caption: "အမြဲတမ်းလိုလို ဟိုဟာဒီဟာ ပြောရင်း ရိုက်ထားတဲ့ပုံ။" },
+            { imgBase: "5", title: "Snap #5", caption: "ရိုးရှင်းပေမဲ့ ငါတို့အတွက် တန်ဖိုးရှိတဲ့ နေ့စဉ်ပုံလေး။" }
+        ]
     },
-    {
-        age: 2,
-        title: "2 Years Old · ပုဆိုးလေးနဲ့ ",
-        note: "ပုဆိုးကြီးနဲ့ ဟန်ပါပါ ရပ်နေတဲ့ ညီလေးရဲ့ အချစ်တော် ၂ နှစ်သားပုံ။"
+    us: {
+        label: "Me & You",
+        items: [
+            { imgBase: "6", title: "Me & You · 01", caption: "ငါ့ရဲ့ လျှို့ဝှက်ချက် အကုန်သိထားတဲ့ တစ်ဦးတည်းသော သူငယ်ချင်းနဲ့။" },
+            { imgBase: "7", title: "Me & You · 02", caption: "ငါဘာပြောပြော မငြင်းဘဲ အမြဲလိုက်လျောပေးတတ်တဲ့သူ။" },
+            { imgBase: "8", title: "Me & You · 03", caption: "၁၁ နှစ်တာ ကာလအတွင်း ရန်ဖြစ်ဖူးတာ တစ်ခါပဲရှိသေးတယ်။" },
+            { imgBase: "9", title: "Me & You · 04", caption: "စိတ်ညစ်စရာရှိတိုင်း ပွင့်ပွင့်လင်းလင်း ရင်ဖွင့်လို့ရတဲ့သူ။" },
+            { imgBase: "10", title: "Me & You · 05", caption: "၆ တန်းထဲကနေ ဒီနေ့အထိ မပြောင်းလဲဘဲ ရင်းနှီးနေတုန်း။" }
+        ]
     },
-    {
-        age: 3,
-        title: "3 Years Old · ဂစ်တာလေးလွယ်ထားတဲ့ Rock Star",
-        note: "Studio နောက်ခံလှလှနဲ့ ဖိနပ်လေးပါ ဟန်ပါပါ ဝတ်ပြီး ရှိုးလျှောက်နေတဲ့ ပိစိလေး။"
+    group: {
+        label: "Squad",
+        items: [
+            { imgBase: "11", title: "Squad · 01", caption: "တစ်ဖွဲ့လုံး စုံတိုင်း အမြဲဆူညံပြီး ပျော်နေကြတယ်။" },
+            { imgBase: "12", title: "Squad · 02", caption: "ကျောင်းသားဘဝတုန်းက ပျော်စရာ အချိန်လေးတွေ။" },
+            { imgBase: "13", title: "Squad · 03", caption: "ဘယ်တော့မှ အဖွဲ့လိုက်ပုံ မမေ့တတ်တဲ့ ငါတို့။" },
+            { imgBase: "14", title: "Squad · 04", caption: "နေရာတွေ ပြောင်းသွားပေမဲ့ ဟာသတွေက အတူတူပဲ။" },
+            { imgBase: "15", title: "Squad · 05", caption: "နောက်မွေးနေ့တွေ အများကြီးမှာလည်း ဒီလိုပဲ ဆုံကြပါစေ။" }
+        ]
     },
-    {
-        age: 4,
-        title: "4 Years Old ·  ဂျီကျတာ လျော့လာတဲ့ ခရီးသွားဖော်",
-    note: "ဟိုးအရင်က ခရီးသွားရင် တစ်အိမ်လုံး အလုပ်ရှုပ်အောင် ဂျီကျခဲ့တဲ့ ကိုယ်တော်ချောလေး၊ ၄ နှစ်လောက်ကျမှ လမ်းပေါ်မှာ ဒီလို ငြိမ်ငြိမ်လေး ထိုင်ပြီး ခရီးသွားရတာ အဆင်ပြေလာတာ။"
+    hangout: {
+        label: "Hangout",
+        items: [
+            { imgBase: "16", title: "Hangout · 01", caption: "ပုံမှန် လျှောက်လည်ရာကနေ အကောင်းဆုံး အမှတ်တရ ဖြစ်သွားတဲ့နေ့။" },
+            { imgBase: "17", title: "Hangout · 02", caption: "ပြန်ခါနီးအထိ ပုံတွေ အများကြီး ထပ်ရိုက်ခဲ့ကြသေးတယ်။" },
+            { imgBase: "18", title: "Hangout · 03", caption: "မုန့်စားလိုက် လျှောက်ကြည့်လိုက်နဲ့ အချိန်ကုန်မှန်းမသိ။" },
+            { imgBase: "19", title: "Hangout · 04", caption: "မင်းနဲ့ အတူထွက်ခဲ့တဲ့ နေ့တွေထဲက အကြိုက်ဆုံးတစ်ရက်။" },
+            { imgBase: "20", title: "Hangout · 05", caption: "နောက်တစ်ခေါက် Hangout ထပ်ထွက်ကြဦးမယ်။" }
+        ]
     },
-    {
-        age: 5,
-        title: "5 Years Old · လွတ်လပ်ရေးပြိုင်ပွဲ ချန်ပီယံလေး",
-    note: "ရပ်ကွက်ထဲက လွတ်လပ်ရေးနေ့ အိတ်စွပ်ပြေးပြိုင်ပွဲမှာ ခုန်ပေါက်ပြီး အနိုင်ရသွားတဲ့ ၅ နှစ်သား ချန်ပီယံလေး။"
+    firstyear: {
+        label: "First Year",
+        items: [
+            { imgBase: "21", title: "First Year · 01", caption: "First Year စတက်ခါစ အရာရာကို လေ့လာနေတုန်း အချိန်။" },
+            { imgBase: "22", title: "First Year · 02", caption: "အတန်းချိန်တွေ၊ Break တွေနဲ့ အတူဖြတ်သန်းခဲ့တဲ့နေ့။" },
+            { imgBase: "23", title: "First Year · 03", caption: "ပြန်ကြည့်တော့ ငါတို့ရုပ်တွေ တကယ်နုသေးတာပဲ။" },
+            { imgBase: "24", title: "First Year · 04", caption: "ကျောင်းပွဲတွေနဲ့ စကားပြောခဲ့ရတဲ့ First Year အမှတ်တရ။" },
+            { imgBase: "25", title: "First Year · 05", caption: "First Year ကနေ ဒီနေ့အထိ အတော်ပြောင်းလဲလာကြပြီ။" }
+        ]
     },
-    {
-        age: 6,
-        title: "6 Years Old · ဘွဲ့ဝတ်စုံလေးနဲ့ ညီလေး",
-        note: "အနီရောင် ဝတ်စုံလေးနဲ့ ခန့်ခန့်ညားညား ရပ်နေတဲ့ ၆ နှစ်သားလေး၊ အဲ့တုန်းက သူ့အကို ၂၁ နှစ်က အိမ်မှာ လမ်းပျောက်ကောင်းနေတာ :)"
-    },
-    {
-        age: 7,
-        title: "7 Years Old · ဦးထုပ်လေးနဲ့ ချစ်စရာ",
-        note: "ဦးထုပ်ပြားလေးဆောင်းပြီး ထိုင်နေတဲ့ ၇ နှစ်သားလေးရဲ့ ချစ်စရာကောင်းလွန်းတဲ့ ဟန်ပန်။ အကိုတေ၊အမတေနဲ့ ပေါတောတောတေစလုပ်တတ်နေပြီ။"
-    },
-    {
-        age: 8,
-        title: "8 Years Old · အစ်ကိုနဲ့ အတူတူ",
-        note: "အစ်ကို့ကို ဖက်ပြီး Peace ပြနေတဲ့ ၈ နှစ်သားလေး၊ အတူတူ ရှိနေရတဲ့ အချိန်တိုင်းက အဖိုးတန်ပါတယ်။"
-    },
-    {
-        age: 9,
-        title: "9 Years Old · ဒီနေ့ ကိုးနှစ်ပြည့် မွေးနေ့ရှင်",
-        note: "ဘုရားထဲမှာ အမှတ်တရ ရိုက်ထားတဲ့ပုံလေးနဲ့အတူ အခု ၉ နှစ်ပြည့်သွားပြီဖြစ်တဲ့ ညီလေး ကျန်းမာပျော်ရွှင်ပါစေ။"
+    funny: {
+        label: "Funny",
+        items: [
+            { imgBase: "26", title: "တောသားဘဝ · 01", caption: "ဒီပုံမြင်တိုင်း အခုထိ ရယ်နေရတုန်း။" },
+            { imgBase: "27", title: "တောသားဘဝ · 02", caption: "ဟိုးတုန်းက ရုပ်နဲ့ အခုရုပ်နဲ့ တကယ်ကွာသွားပြီ။" },
+            { imgBase: "28", title: "တောသားဘဝ · 03", caption: "မင်းမွေးနေ့ကျမှ ထုတ်ပြမယ်ဆိုပြီး သိမ်းထားတဲ့ပုံ။" },
+            { imgBase: "29", title: "တောသားဘဝ · 04", caption: "တောသားစတိုင်လ် ဖြစ်နေလည်း ငါ့အတွက်တော့ အချစ်ဆုံးသူငယ်ချင်းပဲ။" },
+            { imgBase: "30", title: "တောသားဘဝ · 05", caption: "ဒီလိုပုံတွေ မရှိရင် သူငယ်ချင်းဘဝက ပျင်းစရာကောင်းနေမှာ။" }
+        ]
     }
-];
+};
 
-let selectedAge = 1;
+let currentCategory = "snap";
+let currentSlideIndex = 0;
+let isPlaying = false;
+let customCaptions = loadCustomCaptions();
 
-function enterCuteSite() {
-    if (typeof confetti === 'function') {
+function loadCustomCaptions() {
+    try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+    } catch {
+        return {};
+    }
+}
+
+function getItemContent(catKey, idx) {
+    const base = memoryData[catKey].items[idx];
+    const override = customCaptions[`${catKey}_${idx}`];
+    return {
+        imgBase: base.imgBase,
+        title: override?.title ?? base.title,
+        caption: override?.caption ?? base.caption
+    };
+}
+
+function initAudioSource() {
+    const audio = document.getElementById("bg-music");
+    if (!audio) return;
+
+    const candidates = ["song.mp3", "song.m4a", "song.wav", "song.ogg"];
+    let idx = 0;
+
+    audio.onerror = () => {
+        idx += 1;
+        if (idx < candidates.length) {
+            audio.src = candidates[idx];
+            audio.load();
+        }
+    };
+
+    audio.src = candidates[0];
+    audio.load();
+}
+
+function enterSiteWithMusic() {
+    if (typeof confetti === "function") {
         confetti({
             particleCount: 90,
             spread: 70,
             origin: { y: 0.6 },
-            colors: ['#FF8FAB', '#FFD166', '#8ECAE6', '#A8E6CF']
+            colors: ["#E11D48", "#0EA5E9", "#F8FAFC", "#38BDF8"]
         });
     }
 
-    const gate = document.getElementById('welcome-gate');
-    const main = document.getElementById('cute-main');
+    const audio = document.getElementById("bg-music");
+    if (audio) {
+        audio.play().then(() => {
+            isPlaying = true;
+            updateMusicUI();
+        }).catch(() => {
+            isPlaying = false;
+            updateMusicUI();
+        });
+    }
 
-    if (gate) {
-        gate.style.display = 'none';
+    const gate = document.getElementById("welcome-gate");
+    const main = document.getElementById("main-app");
+    if (gate) gate.style.display = "none";
+    if (main) main.classList.remove("hidden");
+}
+
+function toggleMusic() {
+    const audio = document.getElementById("bg-music");
+    if (!audio) return;
+
+    if (audio.paused) {
+        audio.play().then(() => {
+            isPlaying = true;
+            updateMusicUI();
+        }).catch(() => {
+            isPlaying = false;
+            updateMusicUI();
+        });
+    } else {
+        audio.pause();
+        isPlaying = false;
+        updateMusicUI();
     }
-    if (main) {
-        main.classList.remove('hidden');
-    }
+}
+
+function updateMusicUI() {
+    const icon = document.getElementById("music-icon");
+    const label = document.getElementById("music-label");
+    if (icon) icon.textContent = isPlaying ? "❚❚" : "♪";
+    if (label) label.textContent = isPlaying ? "Playing" : "Music";
 }
 
 function showSection(sectionName) {
-    // Cover ပွင့်နေသေးရင် အရင်ဖယ်ပေးမည်
-    const gate = document.getElementById('welcome-gate');
-    const main = document.getElementById('cute-main');
-    if (gate) gate.style.display = 'none';
-    if (main) main.classList.remove('hidden');
+    const gate = document.getElementById("welcome-gate");
+    const main = document.getElementById("main-app");
+    if (gate && gate.style.display !== "none") {
+        enterSiteWithMusic();
+    }
+    if (main) main.classList.remove("hidden");
 
-    const homeSec = document.getElementById('section-home');
-    const ageSec = document.getElementById('section-age');
-    const homeBtn = document.getElementById('nav-home');
-    const ageBtn = document.getElementById('nav-age');
+    const homeSec = document.getElementById("section-home");
+    const memSec = document.getElementById("section-memory");
+    const homeBtn = document.getElementById("nav-home");
+    const memBtn = document.getElementById("nav-memory");
 
-    if (sectionName === 'home') {
-        homeSec.classList.remove('hidden');
-        ageSec.classList.add('hidden');
-        homeBtn.classList.add('active-nav');
-        ageBtn.classList.remove('active-nav');
+    if (sectionName === "home") {
+        homeSec.classList.remove("hidden");
+        memSec.classList.add("hidden");
+        homeBtn.classList.add("active-nav");
+        memBtn.classList.remove("active-nav");
     } else {
-        homeSec.classList.add('hidden');
-        ageSec.classList.remove('hidden');
-        ageBtn.classList.add('active-nav');
-        homeBtn.classList.remove('active-nav');
-        renderAgeButtons();
-        selectAge(selectedAge);
+        homeSec.classList.add("hidden");
+        memSec.classList.remove("hidden");
+        memBtn.classList.add("active-nav");
+        homeBtn.classList.remove("active-nav");
+        renderCategoryTabs();
+        renderSlide();
     }
 }
 
-function renderAgeButtons() {
-    const container = document.getElementById('age-buttons');
+function renderCategoryTabs() {
+    const container = document.getElementById("category-tabs");
     if (!container) return;
-    container.innerHTML = '';
+    container.innerHTML = "";
 
-    for (let age = 1; age <= 9; age++) {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.id = `age-btn-${age}`;
-        btn.textContent = `${age} Yr`;
-        btn.className = `age-pill py-3 rounded-2xl font-cute font-bold text-sm sm:text-base cursor-pointer ${age === selectedAge ? 'age-pill-active' : ''}`;
-        btn.onclick = () => selectAge(age);
+    Object.keys(memoryData).forEach((key) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = memoryData[key].label;
+        btn.className = `cat-tab py-2.5 px-3 rounded-xl font-display font-bold text-xs sm:text-sm cursor-pointer ${
+            key === currentCategory ? "cat-tab-active" : ""
+        }`;
+        btn.onclick = () => {
+            currentCategory = key;
+            currentSlideIndex = 0;
+            renderCategoryTabs();
+            renderSlide();
+        };
         container.appendChild(btn);
-    }
+    });
 }
 
-function setImageWithFallback(imgEl, baseNum) {
-    if (!imgEl) return;
-    const extensions = ['.jpg', '.jpeg', '.png', '.webp', '.JPG', '.JPEG', '.PNG', '.WEBP'];
+function loadImageFallback(imgEl, baseName) {
+    const exts = [".jpg", ".jpeg", ".png", ".webp", ".JPG", ".JPEG", ".PNG"];
     let idx = 0;
 
     imgEl.onerror = function () {
         idx += 1;
-        if (idx < extensions.length) {
-            this.src = `${baseNum}${extensions[idx]}`;
+        if (idx < exts.length) {
+            this.src = `${baseName}${exts[idx]}`;
         } else {
             this.onerror = null;
-            this.src = 'https://images.unsplash.com/photo-1519689680058-324335c77eba?w=800';
+            this.src = "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=800";
         }
     };
 
-    imgEl.src = `${baseNum}${extensions[0]}`;
+    imgEl.src = `${baseName}${exts[0]}`;
 }
 
-function selectAge(age) {
-    selectedAge = age;
-    const item = ageMemories.find(a => a.age === age) || ageMemories[0];
+function renderSlide() {
+    const cat = memoryData[currentCategory];
+    const item = getItemContent(currentCategory, currentSlideIndex);
 
-    document.getElementById('age-badge').textContent = `AGE ${item.age}`;
-    document.getElementById('age-title').textContent = item.title;
-    document.getElementById('age-note').textContent = item.note;
-    document.getElementById('age-counter').textContent = `${item.age} / 9`;
+    document.getElementById("category-label").textContent = cat.label;
+    document.getElementById("photo-title").textContent = item.title;
+    document.getElementById("photo-caption").textContent = item.caption;
+    document.getElementById("photo-badge").textContent = `${currentSlideIndex + 1} / ${cat.items.length}`;
+    document.getElementById("slide-counter").textContent = `Photo ${currentSlideIndex + 1} of ${cat.items.length}`;
 
-    const imgEl = document.getElementById('age-img');
-    setImageWithFallback(imgEl, item.age);
+    const titleInput = document.getElementById("edit-title-input");
+    const captionInput = document.getElementById("edit-caption-input");
+    if (titleInput) titleInput.value = item.title;
+    if (captionInput) captionInput.value = item.caption;
 
-    for (let i = 1; i <= 9; i++) {
-        const btn = document.getElementById(`age-btn-${i}`);
-        if (btn) {
-            if (i === age) {
-                btn.classList.add('age-pill-active');
-            } else {
-                btn.classList.remove('age-pill-active');
-            }
-        }
+    const savedMsg = document.getElementById("edit-saved-msg");
+    if (savedMsg) savedMsg.classList.add("hidden");
+
+    const imgEl = document.getElementById("memory-img");
+    loadImageFallback(imgEl, item.imgBase);
+
+    const dotsContainer = document.getElementById("photo-dots");
+    dotsContainer.innerHTML = "";
+    cat.items.forEach((_, idx) => {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = `h-2.5 rounded-full transition-all cursor-pointer ${
+            idx === currentSlideIndex ? "w-7 bg-[#E11D48]" : "w-2.5 bg-white/25"
+        }`;
+        dot.onclick = () => {
+            currentSlideIndex = idx;
+            renderSlide();
+        };
+        dotsContainer.appendChild(dot);
+    });
+}
+
+function toggleEditBox() {
+    const box = document.getElementById("edit-box");
+    if (!box) return;
+    box.classList.toggle("hidden");
+    const item = getItemContent(currentCategory, currentSlideIndex);
+    document.getElementById("edit-title-input").value = item.title;
+    document.getElementById("edit-caption-input").value = item.caption;
+}
+
+function saveCaption() {
+    const title = document.getElementById("edit-title-input").value.trim();
+    const caption = document.getElementById("edit-caption-input").value.trim();
+    const key = `${currentCategory}_${currentSlideIndex}`;
+    const base = memoryData[currentCategory].items[currentSlideIndex];
+
+    customCaptions[key] = {
+        title: title || base.title,
+        caption: caption || base.caption
+    };
+
+    try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(customCaptions));
+    } catch {
+        // Ignore storage quota errors
     }
+
+    renderSlide();
+    const savedMsg = document.getElementById("edit-saved-msg");
+    if (savedMsg) savedMsg.classList.remove("hidden");
 }
 
-function prevAge() {
-    const nextVal = selectedAge > 1 ? selectedAge - 1 : 9;
-    selectAge(nextVal);
+function resetCaption() {
+    const key = `${currentCategory}_${currentSlideIndex}`;
+    delete customCaptions[key];
+    try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(customCaptions));
+    } catch {
+        // Ignore storage quota errors
+    }
+    renderSlide();
 }
 
-function nextAge() {
-    const nextVal = selectedAge < 9 ? selectedAge + 1 : 1;
-    selectAge(nextVal);
+function prevSlide() {
+    const total = memoryData[currentCategory].items.length;
+    currentSlideIndex = (currentSlideIndex - 1 + total) % total;
+    renderSlide();
 }
 
-document.addEventListener('DOMContentLoaded', () => {
-    renderAgeButtons();
-    selectAge(1);
+function nextSlide() {
+    const total = memoryData[currentCategory].items.length;
+    currentSlideIndex = (currentSlideIndex + 1) % total;
+    renderSlide();
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    initAudioSource();
+    renderCategoryTabs();
+    renderSlide();
 });
