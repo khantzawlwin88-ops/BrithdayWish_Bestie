@@ -3,286 +3,189 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Happy Birthday, ဖေကြီး</title>
-    <!-- Tailwind CSS CDN -->
+    <title>Happy 9th Birthday, Little Bro!</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Canvas Confetti Library -->
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Padauk:wght@400;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
-    <!-- Custom CSS -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Padauk:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     colors: {
-                        cream: '#FDFBF7',
-                        warmSand: '#F5EBE0',
-                        warmBrown: '#6D4C41',
-                        darkBrown: '#3E2723',
-                        luxuryGold: '#C5A880',
-                        darkGold: '#8C6D3F'
+                        softCream: '#FFF9F0',
+                        candyPink: '#FF8FAB',
+                        skyBreeze: '#8ECAE6',
+                        sunnyYellow: '#FFD166',
+                        mintPop: '#A8E6CF',
+                        chocoText: '#4A3525'
                     },
                     fontFamily: {
-                        padauk: ['Padauk', 'sans-serif'],
-                        serif: ['Playfair Display', 'serif'],
-                        cinzel: ['Cinzel', 'serif'],
-                        hand: ['Caveat', 'cursive']
+                        cute: ['Fredoka', 'sans-serif'],
+                        padauk: ['Padauk', 'sans-serif']
                     }
                 }
             }
         }
     </script>
 </head>
-<body class="min-h-screen bg-[#FDFBF7] text-[#3E2723]">
+<body class="min-h-screen bg-[#FFF9F0] text-[#4A3525] font-padauk">
 
-    <!-- 1. ELEGANT INTRO / INVITATION CARD COVER -->
-    <div id="cake-cover" class="fixed inset-0 z-50 flex items-center justify-center bg-[#2C1D1A] transition-opacity duration-1000 p-6">
-        <div class="max-w-md w-full bg-[#FAF6F0] p-8 sm:p-12 rounded-lg border-2 border-[#C5A880]/40 text-center shadow-2xl relative overflow-hidden">
-            <div class="absolute top-3 left-3 w-6 h-6 border-t-2 border-l-2 border-[#C5A880]"></div>
-            <div class="absolute top-3 right-3 w-6 h-6 border-t-2 border-r-2 border-[#C5A880]"></div>
-            <div class="absolute bottom-3 left-3 w-6 h-6 border-b-2 border-l-2 border-[#C5A880]"></div>
-            <div class="absolute bottom-3 right-3 w-6 h-6 border-b-2 border-r-2 border-[#C5A880]"></div>
+    <!-- Top Navigation Bar (အပေါ်ဆုံးမှာ အမြဲမြင်ရမည် - z-[60]) -->
+    <nav class="sticky top-0 z-[60] bg-white/95 backdrop-blur-md border-b-2 border-[#FFE5EC] shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
+            <span class="font-cute font-bold text-xl text-[#FF6B9D]">Little Bro · 9Y</span>
+            <div class="flex items-center gap-3">
+                <button type="button" id="nav-home" onclick="showSection('home')" class="nav-btn active-nav px-5 py-2 rounded-full font-cute font-bold text-sm transition cursor-pointer">
+                    Home
+                </button>
+                <button type="button" id="nav-age" onclick="showSection('age')" class="nav-btn px-5 py-2 rounded-full font-cute font-bold text-sm transition cursor-pointer">
+                    Age (1–9)
+                </button>
+            </div>
+        </div>
+    </nav>
 
-            <p class="font-cinzel text-xs uppercase tracking-[0.3em] text-[#8C6D3F] mb-4">A Birthday Tribute</p>
-            <h1 class="font-serif text-3xl sm:text-4xl text-[#3E2723] font-bold mb-3">Happy Birthday</h1>
-            <h2 class="font-padauk text-2xl font-bold text-[#6D4C41] mb-6">ဖေကြီး</h2>
-            
-            <div class="w-16 h-[1px] bg-[#C5A880] mx-auto mb-8"></div>
-            
-            <p class="font-padauk text-sm text-[#6D4C41]/80 mb-8 leading-relaxed">
-                ဖေကြီးအတွက် အမှတ်တရ ခရီးစဉ်များနှင့် မေတ္တာစာလွှာကို ဖွင့်ဟဖတ်ရှုရန် ဖိတ်ခေါ်အပ်ပါသည်။
+    <!-- Cute Welcome Cover -->
+    <div id="welcome-gate" class="fixed inset-0 pt-16 z-50 flex items-center justify-center bg-gradient-to-br from-[#FFE5EC] via-[#FFF9F0] to-[#E0F4FF] p-6 transition-opacity duration-500">
+        <div class="max-w-md w-full bg-white/95 p-8 rounded-[2rem] border-4 border-[#FFD166] text-center shadow-xl">
+            <div class="inline-block px-4 py-1 rounded-full bg-[#FFE5EC] text-[#FF5D8F] font-cute text-sm font-bold mb-4">
+                LEVEL 9 UNLOCKED
+            </div>
+            <h1 class="font-cute text-4xl font-bold text-[#4A3525] mb-2">Happy Birthday my little brother!</h1>
+            <p class="text-lg font-bold text-[#FF6B9D] mb-6">ချစ်ညီလေးဖိုးသားရဲ့ ၉ နှစ်ပြည့် မွေးနေ့လေး</p>
+            <p class="text-sm text-[#6D5443] mb-8 leading-relaxed">
+                ၁ နှစ်သားလေးကနေ အခု ၉ နှစ်အရွယ်အထိ ချစ်စရာ အမှတ်တရလေးတွေကို ကြည့်ဖို့ အဆင်သင့်ပဲလား?
             </p>
-
-            <button onclick="openBirthdaySite()" class="wax-seal-btn group relative px-8 py-3.5 bg-[#3E2723] text-[#FDFBF7] font-serif text-sm tracking-widest uppercase rounded-sm border border-[#C5A880]/50 hover:bg-[#6D4C41] transition duration-500 shadow-lg">
-                <span>Open Celebration</span>
+            <button type="button" onclick="enterCuteSite()" class="w-full py-3.5 rounded-full bg-[#FF8FAB] hover:bg-[#FB6F92] text-white font-cute font-bold text-lg shadow-md hover:scale-105 transition duration-300 cursor-pointer">
+                Let's Go!
             </button>
         </div>
     </div>
 
-    <!-- MAIN WEBSITE CONTENT -->
-    <div id="main-content" class="hidden opacity-0 transition-opacity duration-1000">
-        
-        <!-- HERO SECTION -->
-        <header class="relative pt-20 pb-16 px-4 text-center border-b border-[#C5A880]/20 bg-gradient-to-b from-[#F5EBE0]/60 to-[#FDFBF7]">
-            <div class="max-w-4xl mx-auto">
-                <span class="font-cinzel text-xs tracking-[0.3em] uppercase text-[#8C6D3F] block mb-2">November 7</span>
-                <h1 class="text-4xl sm:text-6xl font-serif text-[#3E2723] mb-3">Happy Birthday, ဖေကြီး</h1>
-                <p class="text-xl sm:text-2xl text-[#8C6D3F] font-serif italic mb-6">"Today is Your Day"</p>
-                <div class="w-20 h-[1px] bg-[#C5A880] mx-auto"></div>
+    <!-- Main Site -->
+    <div id="cute-main" class="hidden">
+
+        <!-- HOME SECTION -->
+        <section id="section-home" class="max-w-5xl mx-auto px-4 py-12">
+            <div class="bg-white rounded-[2rem] p-8 sm:p-12 border-4 border-[#E0F4FF] shadow-md text-center mb-10">
+                <span class="inline-block px-4 py-1 rounded-full bg-[#E0F4FF] text-[#219EBC] font-cute text-xs font-bold uppercase tracking-wider mb-3">
+                    9th Birthday Special
+                </span>
+                <h2 class="font-cute text-3xl sm:text-5xl font-bold text-[#4A3525] mb-3">
+                    Happy 9th Birthday, ညီလေး!
+                </h2>
+                <p class="text-[#6D5443] max-w-2xl mx-auto leading-relaxed mb-8">
+                    နေ့ရက်တိုင်း ပျော်ရွှင်စွာ ပြေးလွှားဆော့ကစားရင်း ဉာဏ်ရည်ထက်မြက်ပြီး ကျန်းမာပျော်ရွှင်တဲ့ ၉ နှစ်သားလေး ဖြစ်ပါစေနော်။ အပေါ်က <strong class="text-[#FF6B9D]">Age (1–9)</strong> ကို နှိပ်ပြီး ၁ နှစ်ကနေ ၉ နှစ်အထိ အမှတ်တရလေးတွေကို ကြည့်လို့ရပါတယ်။
+                </p>
+                <button type="button" onclick="showSection('age')" class="px-8 py-3 rounded-full bg-[#FFD166] hover:bg-[#FFC43D] text-[#4A3525] font-cute font-bold shadow transition hover:scale-105 cursor-pointer">
+                    Open Age 1–9 Timeline
+                </button>
             </div>
-        </header>
 
-        <!-- WISH WALL SECTION -->
-        <section class="py-16 px-4 max-w-5xl mx-auto">
-            <h2 class="font-serif text-2xl font-bold text-center text-[#3E2723] mb-12 tracking-wide uppercase">
-                Warmest Wishes
-            </h2>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <div class="bg-white p-8 rounded-none border-l-2 border-[#C5A880] shadow-sm hover:shadow-md transition">
-                    <p class="text-[#3E2723] leading-relaxed font-padauk">“ဖေကြီးရဲ့ မွေးနေ့မှာ ကျန်းမာရေးတွေ အမြဲကောင်းမွန်ပြီး ပျော်ရွှင်စရာတွေနဲ့ ပြည့်နှက်နေပါစေလို့ ဆုတောင်းပေးပါတယ်။”</p>
-                </div>
-                <div class="bg-white p-8 rounded-none border-l-2 border-[#C5A880] shadow-sm hover:shadow-md transition">
-                    <p class="text-[#3E2723] leading-relaxed font-padauk">“မိသားစုအတွက် အမြဲမားမားမတ်မတ် ရပ်တည်ပေးတဲ့ ဖေကြီးကို ကျေးဇူးအထူးတင်ရှိပါတယ်။ ဖေကြီး ပျော်ရွှင်ရတဲ့ နေ့ရက်တွေ များစွာ ပိုင်ဆိုင်ပါစေ။”</p>
-                </div>
-                <div class="bg-white p-8 rounded-none border-l-2 border-[#C5A880] shadow-sm hover:shadow-md transition">
-                    <p class="text-[#3E2723] leading-relaxed font-padauk">“ဘဝခရီးလမ်းမှာ ဖေကြီးရဲ့ သွန်သင်ဆုံးမမှုတွေနဲ့အတူ ရှေ့ဆက်ရတာ ဂုဏ်ယူရပါတယ်။ မွေးနေ့မှာ စိတ်၏ချမ်းသာခြင်း၊ ကိုယ်၏ကျန်းမာခြင်းနဲ့ ပြည့်စုံပါစေ ဖေကြီးရေ!”</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- MEMORY TRIPS SECTION -->
-        <section class="py-16 px-4 bg-[#F5EBE0]/40 border-y border-[#C5A880]/20">
-            <div class="max-w-5xl mx-auto">
-                <div class="text-center mb-12">
-                    <h2 class="font-serif text-3xl text-[#3E2723] tracking-wide uppercase">Travel Album</h2>
-                    <p class="text-[#6D4C41] font-padauk mt-2 text-sm">ခရီးစဉ်တစ်ခုစီကို နှိပ်၍ အမှတ်တရပုံများ (၁၀ ပုံစီ) ကြည့်ရှုနိုင်ပါသည်</p>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
-                    <!-- Trip Card 1 -->
-                    <div onclick="openGallery(1)" class="group cursor-pointer bg-white rounded-none border border-[#C5A880]/30 overflow-hidden shadow-sm hover:shadow-xl transition duration-500">
-                        <div class="h-64 bg-[#6D4C41]/10 relative overflow-hidden">
-                            <img src="1.jpg" onerror="this.src='https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800'" class="w-full h-full object-cover group-hover:scale-105 transition duration-700" alt="Trip 1">
-                            <div class="absolute inset-0 bg-black/20 group-hover:bg-black/0 transition duration-500"></div>
-                            <span class="absolute bottom-4 right-4 bg-[#3E2723]/80 text-[#FDFBF7] font-cinzel text-xs px-3 py-1 tracking-widest">10 Photos</span>
-                        </div>
-                        <div class="p-6">
-                            <h3 class="font-serif text-xl font-bold text-[#3E2723]">Trip Memory 1</h3>
-                            <p class="font-padauk text-xs text-[#6D4C41] mt-1 uppercase tracking-wider">Tap to view gallery</p>
-                        </div>
+            <!-- Cute Wish Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Wish 1 -->
+                <div class="wish-card wish-pink relative overflow-hidden p-7 rounded-[2rem] border-2 border-[#FF8FAB]/50 shadow-sm">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/90 text-[#FF5D8F] font-cute font-bold text-xs shadow-sm">
+                            <span>★</span> Big Wish I
+                        </span>
+                        <span class="text-xs font-cute font-bold text-[#FF6B9D]/80 bg-white/70 px-2.5 py-0.5 rounded-full">01</span>
                     </div>
-
-                    <!-- Trip Card 2 -->
-                    <div onclick="openGallery(2)" class="group cursor-pointer bg-white rounded-none border border-[#C5A880]/30 overflow-hidden shadow-sm hover:shadow-xl transition duration-500">
-                        <div class="h-64 bg-[#6D4C41]/10 relative overflow-hidden">
-                            <img src="11.jpg" onerror="this.src='https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=800'" class="w-full h-full object-cover group-hover:scale-105 transition duration-700" alt="Trip 2">
-                            <div class="absolute inset-0 bg-black/20 group-hover:bg-black/0 transition duration-500"></div>
-                            <span class="absolute bottom-4 right-4 bg-[#3E2723]/80 text-[#FDFBF7] font-cinzel text-xs px-3 py-1 tracking-widest">10 Photos</span>
-                        </div>
-                        <div class="p-6">
-                            <h3 class="font-serif text-xl font-bold text-[#3E2723]">Trip Memory 2</h3>
-                            <p class="font-padauk text-xs text-[#6D4C41] mt-1 uppercase tracking-wider">Tap to view gallery</p>
-                        </div>
+                    <p class="text-[15px] text-[#4A3525] leading-relaxed font-medium">
+                        ကျောင်းစာတွေမှာလည်း ထူးချွန်ပြီး ကိုယ်ဝါသနာပါတဲ့ အရာလေးတွေကို ပျော်ပျော်ရွှင်ရွှင် လုပ်နိုင်ပါစေ။
+                    </p>
+                    <div class="mt-5 flex items-center gap-1.5 text-xs font-cute text-[#FF5D8F]">
+                        <span class="w-2 h-2 rounded-full bg-[#FF8FAB]"></span>
+                        <span class="w-2 h-2 rounded-full bg-[#FFD166]"></span>
+                        <span class="w-2 h-2 rounded-full bg-[#8ECAE6]"></span>
                     </div>
+                </div>
 
-                    <!-- Trip Card 3 -->
-                    <div onclick="openGallery(3)" class="group cursor-pointer bg-white rounded-none border border-[#C5A880]/30 overflow-hidden shadow-sm hover:shadow-xl transition duration-500">
-                        <div class="h-64 bg-[#6D4C41]/10 relative overflow-hidden">
-                            <img src="21.jpg" onerror="this.src='https://images.unsplash.com/photo-1476514525535-ce74f4581a80?w=800'" class="w-full h-full object-cover group-hover:scale-105 transition duration-700" alt="Trip 3">
-                            <div class="absolute inset-0 bg-black/20 group-hover:bg-black/0 transition duration-500"></div>
-                            <span class="absolute bottom-4 right-4 bg-[#3E2723]/80 text-[#FDFBF7] font-cinzel text-xs px-3 py-1 tracking-widest">10 Photos</span>
-                        </div>
-                        <div class="p-6">
-                            <h3 class="font-serif text-xl font-bold text-[#3E2723]">Trip Memory 3</h3>
-                            <p class="font-padauk text-xs text-[#6D4C41] mt-1 uppercase tracking-wider">Tap to view gallery</p>
-                        </div>
+                <!-- Wish 2 -->
+                <div class="wish-card wish-sky relative overflow-hidden p-7 rounded-[2rem] border-2 border-[#8ECAE6]/60 shadow-sm">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/90 text-[#1D8AA8] font-cute font-bold text-xs shadow-sm">
+                            <span>✦</span> Big Wish II
+                        </span>
+                        <span class="text-xs font-cute font-bold text-[#219EBC]/80 bg-white/70 px-2.5 py-0.5 rounded-full">02</span>
                     </div>
+                    <p class="text-[15px] text-[#4A3525] leading-relaxed font-medium">
+                        အမြဲတမ်း ရယ်မောပျော်ရွှင်နေပြီး အစားအသောက်လည်း ညီညွတ်မျှတစွာ စားပြီး ကျန်းမာသန်စွမ်းပါစေ။
+                    </p>
+                    <div class="mt-5 flex items-center gap-1.5 text-xs font-cute text-[#219EBC]">
+                        <span class="w-2 h-2 rounded-full bg-[#8ECAE6]"></span>
+                        <span class="w-2 h-2 rounded-full bg-[#A8E6CF]"></span>
+                        <span class="w-2 h-2 rounded-full bg-[#FFD166]"></span>
+                    </div>
+                </div>
 
-                    <!-- Trip Card 4 -->
-                    <div onclick="openGallery(4)" class="group cursor-pointer bg-white rounded-none border border-[#C5A880]/30 overflow-hidden shadow-sm hover:shadow-xl transition duration-500">
-                        <div class="h-64 bg-[#6D4C41]/10 relative overflow-hidden">
-                            <img src="31.jpg" onerror="this.src='https://images.unsplash.com/photo-1500835556837-99ac94a94552?w=800'" class="w-full h-full object-cover group-hover:scale-105 transition duration-700" alt="Trip 4">
-                            <div class="absolute inset-0 bg-black/20 group-hover:bg-black/0 transition duration-500"></div>
-                            <span class="absolute bottom-4 right-4 bg-[#3E2723]/80 text-[#FDFBF7] font-cinzel text-xs px-3 py-1 tracking-widest">10 Photos</span>
-                        </div>
-                        <div class="p-6">
-                            <h3 class="font-serif text-xl font-bold text-[#3E2723]">Trip Memory 4</h3>
-                            <p class="font-padauk text-xs text-[#6D4C41] mt-1 uppercase tracking-wider">Tap to view gallery</p>
-                        </div>
+                <!-- Wish 3 -->
+                <div class="wish-card wish-sun relative overflow-hidden p-7 rounded-[2rem] border-2 border-[#FFD166]/70 shadow-sm">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/90 text-[#C98A00] font-cute font-bold text-xs shadow-sm">
+                            <span>♥</span> Big Wish III
+                        </span>
+                        <span class="text-xs font-cute font-bold text-[#D4960A]/80 bg-white/70 px-2.5 py-0.5 rounded-full">03</span>
+                    </div>
+                    <p class="text-[15px] text-[#4A3525] leading-relaxed font-medium">
+                        အစ်ကို့အတွက် အမြဲချစ်စရာကောင်းတဲ့ ညီလေးအဖြစ် ကြီးပြင်းလာတာ မြင်ရတာ အရမ်းပျော်ပါတယ်။ အစ်ကို့ရဲ့ အပျော်ရွှင်ဆုံး အမှတ်တရတွေထဲမှာ ညီလေး ကြီးပြင်းလာတာကို မြင်ရတာလည်း အမြဲပါဝင်နေပါတယ်။
+                    </p>
+                    <div class="mt-5 flex items-center gap-1.5 text-xs font-cute text-[#E09F1F]">
+                        <span class="w-2 h-2 rounded-full bg-[#FFD166]"></span>
+                        <span class="w-2 h-2 rounded-full bg-[#FF8FAB]"></span>
+                        <span class="w-2 h-2 rounded-full bg-[#A8E6CF]"></span>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- DAD & ME POLAROID SECTION -->
-        <section class="py-16 px-4 max-w-5xl mx-auto">
-            <h2 class="font-serif text-3xl font-bold text-center text-[#3E2723] mb-12 uppercase tracking-wide">Dad & Me Moments</h2>
-            <div class="grid grid-cols-2 md:grid-cols-3 gap-8">
-                <!-- Polaroid 1 -->
-                <div class="bg-white p-4 pb-8 polaroid-shadow rounded-none border border-gray-100 transform -rotate-1 hover:rotate-0 hover:scale-105 transition duration-500">
-                    <div class="h-48 sm:h-64 bg-gray-100 overflow-hidden mb-4">
-                        <img src="41.jpg" onerror="this.onerror=null; if(this.src.includes('.jpg')) { this.src='41.jpeg'; } else if(this.src.includes('.jpeg')) { this.src='41.png'; } else { this.src='https://images.unsplash.com/photo-1544717305-2782549b5136?w=600'; }" class="w-full h-full object-cover">
-                    </div>
-                    <p class="text-center font-serif italic text-base text-[#3E2723]">Memory I</p>
-                </div>
-                <!-- Polaroid 2 -->
-                <div class="bg-white p-4 pb-8 polaroid-shadow rounded-none border border-gray-100 transform rotate-2 hover:rotate-0 hover:scale-105 transition duration-500">
-                    <div class="h-48 sm:h-64 bg-gray-100 overflow-hidden mb-4">
-                        <img src="42.jpg" onerror="this.onerror=null; if(this.src.includes('.jpg')) { this.src='42.jpeg'; } else if(this.src.includes('.jpeg')) { this.src='42.png'; } else { this.src='https://images.unsplash.com/photo-1511895426328-dc8714191300?w=600'; }" class="w-full h-full object-cover">
-                    </div>
-                    <p class="text-center font-serif italic text-base text-[#3E2723]">Memory II</p>
-                </div>
-                <!-- Polaroid 3 -->
-                <div class="bg-white p-4 pb-8 polaroid-shadow rounded-none border border-gray-100 transform -rotate-2 hover:rotate-0 hover:scale-105 transition duration-500">
-                    <div class="h-48 sm:h-64 bg-gray-100 overflow-hidden mb-4">
-                        <img src="43.jpg" onerror="this.onerror=null; if(this.src.includes('.jpg')) { this.src='43.jpeg'; } else if(this.src.includes('.jpeg')) { this.src='43.png'; } else { this.src='https://images.unsplash.com/photo-1474552284527-440263f69b82?w=600'; }" class="w-full h-full object-cover">
-                    </div>
-                    <p class="text-center font-serif italic text-base text-[#3E2723]">Memory III</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- LOVE LETTER SURPRISE & THANK YOU SECTION -->
-        <section class="py-20 px-4 bg-[#F5EBE0]/60 text-center border-t border-[#C5A880]/20">
-            <div class="max-w-3xl mx-auto">
-                
-                <div class="mb-14 flex flex-col items-center">
-                    <span class="font-serif italic text-lg text-[#8C6D3F] mb-3">A Personal Message for You</span>
-                    
-                    <div class="relative inline-flex items-center group">
-                        <span class="absolute -left-10 text-[#C5A880] text-2xl animate-bounce">👈</span>
-                        
-                        <button onclick="openLetterModal()" class="px-10 py-4 bg-[#3E2723] text-[#FDFBF7] font-serif text-sm tracking-[0.2em] uppercase rounded-none border border-[#C5A880] shadow-xl hover:bg-[#6D4C41] transition duration-500">
-                            Read Personal Letter
-                        </button>
-
-                        <span class="absolute -right-10 text-[#C5A880] text-2xl animate-bounce">👉</span>
-                    </div>
-
-                    <div class="mt-4 px-6 py-2.5 bg-[#FAF6F0] border border-[#C5A880] shadow-sm animate-pulse max-w-lg mx-auto">
-                        <p class="font-padauk text-sm sm:text-base font-bold text-[#8C6D3F] tracking-wide text-center">
-                            ⭐ (ဖေကြီးရေ... မွေးနေ့လက်ဆောင်စာလွှာကို ဖတ်ဖို့ ဒီခလုတ်လေးကို နှိပ်ပေးပါနော်) ⭐
-                        </p>
-                    </div>
-                </div>
-
-                <div class="bg-white p-8 sm:p-10 rounded-none border border-[#C5A880]/30 text-left mb-10 shadow-sm">
-                    <h3 class="font-serif text-xl font-bold text-[#3E2723] mb-6 tracking-wide uppercase">
-                        Reasons I Love You
-                    </h3>
-                    <ul class="space-y-4 text-[#3E2723] font-padauk">
-                        <li class="flex items-start gap-3"><span class="text-[#8C6D3F] font-serif font-bold">I.</span> <span>မိသားစုအပေါ် တာဝန်ယူမှုအပြည့်အဝရှိခြင်း</span></li>
-                        <li class="flex items-start gap-3"><span class="text-[#8C6D3F] font-serif font-bold">II.</span> <span>အမြဲတမ်း နွေးထွေးစွာဂရုစိုက်ပေးတတ်ခြင်း</span></li>
-                        <li class="flex items-start gap-3"><span class="text-[#8C6D3F] font-serif font-bold">III.</span> <span>ဘဝအတွက် မှန်ကန်တဲ့လမ်းပြသင်ကြားပေးမှုများရှိခြင်း</span></li>
-                    </ul>
-                </div>
-
-                <div class="p-8 bg-white rounded-none border border-[#C5A880]/30 shadow-sm">
-                    <h3 class="font-serif text-lg font-bold text-[#8C6D3F] uppercase tracking-wider mb-2">Thank You, Dad</h3>
-                    <p class="font-padauk text-[#3E2723]">“ဖေကြီးပေးဆပ်ခဲ့သမျှအရာရာတိုင်းအတွက် ကျေးဇူးအထူးတင်ရှိပါတယ်... ကျန်းမာပျော်ရွှင်စွာနဲ့ အမြဲတမ်း ကျွန်တော်တို့နဲ့အတူ ရှိနေပေးပါ။”</p>
-                </div>
-            </div>
-        </section>
-
-        <footer class="py-8 text-center text-[#8C6D3F] text-xs font-serif tracking-widest uppercase border-t border-[#C5A880]/20">
-            Dedicated to My Beloved Dad
-        </footer>
-    </div>
-
-    <!-- TRIP GALLERY MODAL -->
-    <div id="gallery-modal" class="fixed inset-0 z-50 bg-black/90 hidden flex items-center justify-center p-4">
-        <div class="bg-[#FAF6F0] rounded-none border border-[#C5A880] max-w-4xl w-full p-6 relative flex flex-col shadow-2xl">
-            <button onclick="closeGallery()" class="absolute top-4 right-5 text-[#3E2723] hover:text-[#8C6D3F] text-3xl font-serif z-10">&times;</button>
-            <h3 id="modal-title" class="font-serif text-xl text-[#3E2723] mb-4 text-center uppercase tracking-wider">Trip Photo Album</h3>
-            
-            <div class="relative h-80 sm:h-[450px] bg-black/5 flex items-center justify-center">
-                <img id="modal-img" src="" class="max-h-full max-w-full object-contain">
-                <button onclick="prevPhoto()" class="absolute left-3 bg-[#3E2723]/70 text-white p-3 hover:bg-[#3E2723] transition">❮</button>
-                <button onclick="nextPhoto()" class="absolute right-3 bg-[#3E2723]/70 text-white p-3 hover:bg-[#3E2723] transition">❯</button>
-            </div>
-            
-            <div id="thumbnail-container" class="flex gap-2 overflow-x-auto mt-4 pb-2"></div>
-        </div>
-    </div>
-
-    <!-- ELEGANT LETTER POPUP MODAL (မြန်မာနှင့် အင်္ဂလိပ် နှစ်ဘာသာစလုံး ပါဝင်သော စာလွှာ) -->
-    <div id="letter-modal" class="fixed inset-0 z-50 bg-black/85 hidden flex items-center justify-center p-4">
-        <div class="bg-[#FAF6F0] border-2 border-[#C5A880] max-w-2xl w-full p-8 sm:p-12 relative shadow-2xl overflow-y-auto max-h-[85vh]">
-            <button onclick="closeLetterModal()" class="absolute top-4 right-6 text-[#3E2723] hover:text-[#8C6D3F] text-3xl font-serif">&times;</button>
-            
+        <!-- AGE SECTION (1 TO 9 SELECTOR + DETAIL CARD) -->
+        <section id="section-age" class="hidden max-w-5xl mx-auto px-4 py-12">
             <div class="text-center mb-8">
-                <p class="font-cinzel text-xs uppercase tracking-[0.25em] text-[#8C6D3F]">A Personal Note</p>
-                <h3 class="font-serif text-2xl text-[#3E2723] font-bold mt-1">ဖေကြီးထံသို့ (To My Father)</h3>
-                <div class="w-12 h-[1px] bg-[#C5A880] mx-auto mt-3"></div>
+                <h2 class="font-cute text-3xl sm:text-4xl font-bold text-[#4A3525] mb-2">
+                    Growth Journey (Age 1 – 9)
+                </h2>
+                <p class="text-sm text-[#6D5443]">အသက် ၁ နှစ်ကနေ ၉ နှစ်အထိ နံပါတ်လေးတွေကို နှိပ်ပြီး ကြည့်ရှုပါ</p>
             </div>
 
-            <div class="text-left font-serif text-base sm:text-lg text-[#3E2723] leading-relaxed space-y-8 bg-white p-6 sm:p-8 border border-[#C5A880]/20 shadow-inner">
-                
-                <!-- မြန်မာဘာသာဖြင့် စာလွှာ -->
-                <div class="space-y-4 pb-6 border-b border-[#C5A880]/20 font-padauk">
-                    <p class="italic font-bold text-[#8C6D3F]">ချစ်လှစွာသော ဖေကြီးရေ,</p>
-                    <p>မိသားစုအတွက် ဖေကြီးရဲ့ မမောနိုင်မပန်းနိုင် ကြိုးစားအားထုတ်မှုတွေနဲ့ လိုအပ်သမျှကို ဖြည့်ဆည်းပေးခဲ့တဲ့ မေတ္တာတရားတွေက ကျွန်တော့်ဘဝရဲ့ အကြီးမားဆုံး ခွန်အားနဲ့ အကာအကွယ်ပါပဲ။ Software Engineer လမ်းကြောင်းပေါ်ကို ရောက်လာအောင် အမြဲလမ်းပြတွန်းအားပေးခဲ့တဲ့ ဖေကြီးရဲ့ ကျေးဇူးတွေကို ဘယ်တော့မှ မေ့မှာ မဟုတ်ပါဘူး။</p>
-                    <p>လက်ရှိ ကျောင်းစရိတ်တွေကြောင့် အရင်လို အတူတူ ခရီးဝေးတွေ မထွက်ဖြစ်သေးပေမဲ့ ဒါက ခဏတာပါပဲ။ ကျွန်တော် ကိုယ့်ခြေထောက်ပေါ် ကိုယ်ရပ်တည်နိုင်တဲ့ Software Engineer တစ်ယောက် ဖြစ်လာတဲ့အခါ အရင်လို ပျော်ရွှင်စရာ ခရီးစဉ်တွေ ဆက်သွားကြမယ်လို့ ခိုင်မာတဲ့ ရည်မှန်းချက် ရှိပါတယ်။</p>
-                    <p>အဲဒီနေ့ ရောက်လာတဲ့အခါ ကမ္ဘာပေါ်မှာ အပျော်ဆုံးလူသားဖြစ်အောင် ဖေကြီးကို ကျွန်တော် ဂရုစိုက်ပေးပါ့မယ်။ မွေးနေ့မှာ စိတ်၏ချမ်းသာခြင်း၊ ကိုယ်၏ကျန်းမာခြင်းနဲ့ ပြည့်စုံပြီး အမြဲတမ်း ကျွန်တော်တို့နဲ့အတူ ရှိနေပေးဖို့ ဆုတောင်းပေးပါတယ်။</p>
-                    <p class="italic text-right font-bold text-[#8C6D3F] mt-2">မွေးနေ့မှ လှိုက်လှဲစွာ ဂုဏ်ပြုလျက် - ဖေကြီးရဲ့ သား</p>
-                </div>
+            <!-- 1 to 9 Buttons Grid -->
+            <div id="age-buttons" class="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-9 gap-3 mb-10"></div>
 
-                <!-- အင်္ဂလိပ်ဘာသာဖြင့် စာလွှာ -->
-                <div class="space-y-4 font-serif">
-                    <p class="italic font-bold text-[#8C6D3F]">Dear Dad,</p>
-                    <p>Your tireless efforts and the boundless love with which you fulfilled every single need of ours have always been my greatest strength in life. I will never forget your sacrifices and how you guided and pushed me forward to reach this very path—my Software Engineer career path.</p>
-                    <p>Even though we haven't been able to travel together like we used to lately due to current school expenses, please know that this is only temporary. I am firmly determined that once I stand firmly on my own feet as a great Software Engineer, I will take you on wonderful, carefree trips just like the old days.</p>
-                    <p>When that day comes, I promise to make you the happiest person in the world. I will do my absolute best to repay everything you have sacrificed for us. May you be blessed with peace of mind, good health, and boundless happiness on your birthday.</p>
-                    <p class="italic text-right font-bold text-[#8C6D3F] mt-4">Happy Birthday, Dad</p>
-                </div>
+            <!-- Selected Age Detail Card -->
+            <div id="age-detail-card" class="bg-white rounded-[2rem] border-4 border-[#FFD166] p-6 sm:p-10 shadow-lg transition-all duration-300">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                    <div class="rounded-[1.5rem] overflow-hidden border-2 border-[#FFE5EC] bg-[#FFF9F0] h-64 sm:h-80">
+                        <img id="age-img" src="1.jpg" alt="Age Memory" class="w-full h-full object-cover">
+                    </div>
 
+                    <div class="text-left space-y-4">
+                        <span id="age-badge" class="inline-block px-4 py-1 rounded-full bg-[#FFE5EC] text-[#FF5D8F] font-cute font-bold text-sm">
+                            AGE 1
+                        </span>
+                        <h3 id="age-title" class="font-cute text-2xl sm:text-3xl font-bold text-[#4A3525]">
+                            1 Year Old · မျက်လုံးပြူးပြူးလေးနဲ့ စူးစမ်းနေသူ
+                        </h3>
+                        <p id="age-note" class="text-[#4A3525] leading-relaxed text-base">
+                            ကုတင်ပေါ်မှာ ခေါင်းထောင်ပြီး အရာရာကို စူးစမ်းကြည့်နေတဲ့ ချစ်စရာ ၁ နှစ်သားလေးရဲ့ ပထမဆုံး အမှတ်တရပါ။
+                        </p>
+                        <div class="pt-2 flex items-center justify-between border-t border-[#FFF0C2]">
+                            <button type="button" onclick="prevAge()" class="px-5 py-2 rounded-full bg-[#E0F4FF] hover:bg-[#BCE6FF] text-[#219EBC] font-cute font-bold text-sm transition cursor-pointer">
+                                Prev Age
+                            </button>
+                            <span id="age-counter" class="font-cute text-sm font-bold text-[#6D5443]">1 / 9</span>
+                            <button type="button" onclick="nextAge()" class="px-5 py-2 rounded-full bg-[#FF8FAB] hover:bg-[#FB6F92] text-white font-cute font-bold text-sm transition cursor-pointer">
+                                Next Age
+                            </button>
+                        </div>
+                    </div>
+                </div>
             </div>
-        </div>
+        </section>
+
     </div>
 
-    <!-- Custom Script -->
     <script src="script.js"></script>
 </body>
 </html>
