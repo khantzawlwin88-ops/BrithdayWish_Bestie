@@ -19,11 +19,11 @@ const memoryData = {
     snap: {
         label: "Snap",
         items: [
-            { imgBase: "1", title: "Snap #1", caption: "အမှတ်တမဲ့ ရိုက်ထားတဲ့ ပုံလေးတစ်ပုံ၊ ပြန်ကြည့်တိုင်း အမှတ်တရ ဖြစ်နေတုန်းပဲ။" },
-            { imgBase: "2", title: "Snap #2", caption: "ဒီပုံမြင်တိုင်း အလိုလို ပြုံးမိစေတယ်။" },
-            { imgBase: "3", title: "Snap #3", caption: "ကင်မရာထောင်လိုက်တာနဲ့ အဆင်သင့် ရိုက်ဖြစ်တဲ့ ပုံလေး။" },
-            { imgBase: "4", title: "Snap #4", caption: "အမြဲတမ်းလိုလို ဟိုဟာဒီဟာ ပြောရင်း ရိုက်ထားတဲ့ပုံ။" },
-            { imgBase: "5", title: "Snap #5", caption: "ရိုးရှင်းပေမဲ့ ငါတို့အတွက် တန်ဖိုးရှိတဲ့ နေ့စဉ်ပုံလေး။" }
+            { imgBase: "1", title: "Snap #1", caption: "အားရပါးရကိုရီနေတာဟေ့" },
+            { imgBase: "2", title: "Snap #2", caption: "ဘာလို့ငိုတေတာပါလိမ့်" },
+            { imgBase: "3", title: "Snap #3", caption: "ဉီးလေးဘေးနားက ချီးထုတ်ကောင်" },
+            { imgBase: "4", title: "Snap #4", caption: "သားကြီးထထ ဟိုမှာ Gemini က ပြန်လာမယ်တယ့်။" },
+            { imgBase: "5", title: "Snap #5", caption: "လမ်းသွားရင်းတောင် ဂိမ်းဆော့ခဲ့တယ့်နေ့ရက်တေ" }
         ]
     },
     us: {
@@ -40,40 +40,40 @@ const memoryData = {
         label: "Squad",
         items: [
             { imgBase: "11", title: "Squad · 01", caption: "တစ်ဖွဲ့လုံး စုံတိုင်း အမြဲဆူညံပြီး ပျော်နေကြတယ်။" },
-            { imgBase: "12", title: "Squad · 02", caption: "ကျောင်းသားဘဝတုန်းက ပျော်စရာ အချိန်လေးတွေ။" },
-            { imgBase: "13", title: "Squad · 03", caption: "ဘယ်တော့မှ အဖွဲ့လိုက်ပုံ မမေ့တတ်တဲ့ ငါတို့။" },
-            { imgBase: "14", title: "Squad · 04", caption: "နေရာတွေ ပြောင်းသွားပေမဲ့ ဟာသတွေက အတူတူပဲ။" },
-            { imgBase: "15", title: "Squad · 05", caption: "နောက်မွေးနေ့တွေ အများကြီးမှာလည်း ဒီလိုပဲ ဆုံကြပါစေ။" }
+            { imgBase: "12", title: "Squad · 02", caption: "The best photo-booth out of all the ones I've taken." },
+            { imgBase: "13", title: "Squad · 03", caption: "ရှားရှားပါးပါး 7 ယောက်ပုံ" },
+            { imgBase: "14", title: "Squad · 04", caption: "လူတေမစုံကြတော့ဘူး သားကြီးရေ..." },
+            { imgBase: "15", title: "Squad · 05", caption: "နောက်မွေးနေ့တွေ အများကြီးမှာလည်း ဒီလိုပဲ ဆုံကြမယ်ကွာ။" }
         ]
     },
     hangout: {
         label: "Hangout",
         items: [
             { imgBase: "16", title: "Hangout · 01", caption: "ပုံမှန် လျှောက်လည်ရာကနေ အကောင်းဆုံး အမှတ်တရ ဖြစ်သွားတဲ့နေ့။" },
-            { imgBase: "17", title: "Hangout · 02", caption: "ပြန်ခါနီးအထိ ပုံတွေ အများကြီး ထပ်ရိုက်ခဲ့ကြသေးတယ်။" },
-            { imgBase: "18", title: "Hangout · 03", caption: "မုန့်စားလိုက် လျှောက်ကြည့်လိုက်နဲ့ အချိန်ကုန်မှန်းမသိ။" },
-            { imgBase: "19", title: "Hangout · 04", caption: "မင်းနဲ့ အတူထွက်ခဲ့တဲ့ နေ့တွေထဲက အကြိုက်ဆုံးတစ်ရက်။" },
-            { imgBase: "20", title: "Hangout · 05", caption: "နောက်တစ်ခေါက် Hangout ထပ်ထွက်ကြဦးမယ်။" }
+            { imgBase: "17", title: "Hangout · 02", caption: "လေးယောက်ပုံတေထဲမှာ ဒုတိယ အကြိုက်ဆုံးပုံလေး" },
+            { imgBase: "18", title: "Hangout · 03", caption: "The best photo out of all the ones I've taken." },
+            { imgBase: "19", title: "Hangout · 04", caption: "မင်းနဲ့ အတူထွက်ခဲ့တဲ့ နေ့တွေထဲက အကြိုက်ဆုံး နေ့တစ်နေ့။ ငါတို့လေးယောက်ရဲ့ နောက်ဆုံးသွားခဲ့တယ့် ခရီးလေး။" },
+            { imgBase: "20", title: "Hangout · 05", caption: "သင်္ကြန်လျှောက်လည်တုန်းက။ ဒီနှစ်တော့ ငါဘုန်ကြီးဝတ်တော့မယ် မလိုက်တော့ဘူး။" }
         ]
     },
     firstyear: {
         label: "First Year",
         items: [
-            { imgBase: "21", title: "First Year · 01", caption: "First Year စတက်ခါစ အရာရာကို လေ့လာနေတုန်း အချိန်။" },
-            { imgBase: "22", title: "First Year · 02", caption: "အတန်းချိန်တွေ၊ Break တွေနဲ့ အတူဖြတ်သန်းခဲ့တဲ့နေ့။" },
-            { imgBase: "23", title: "First Year · 03", caption: "ပြန်ကြည့်တော့ ငါတို့ရုပ်တွေ တကယ်နုသေးတာပဲ။" },
-            { imgBase: "24", title: "First Year · 04", caption: "ကျောင်းပွဲတွေနဲ့ စကားပြောခဲ့ရတဲ့ First Year အမှတ်တရ။" },
-            { imgBase: "25", title: "First Year · 05", caption: "First Year ကနေ ဒီနေ့အထိ အတော်ပြောင်းလဲလာကြပြီ။" }
+            { imgBase: "21", title: "First Year · 01", caption: "တစ်ပတ်တစ်ယောက် dia ထည့်ပေးကြတုန်းကအချိန်တေ။" },
+            { imgBase: "22", title: "First Year · 02", caption: "E major ကို ဖွန်လာကြောင်တာ ငါပါအငြိမ်မနေရဘူး။" },
+            { imgBase: "23", title: "First Year · 03", caption: "ဘာတေလိုက်မှတ်နေတာလဲတော့မသိဘူး။ အချိန်ပြည့်ငါ့ပဲလှည့်လှည့်ကြည့်နေတာ။" },
+            { imgBase: "24", title: "First Year · 04", caption: "မပြောနဲ့တော့ မပြောနဲ့တော့..." },
+            { imgBase: "25", title: "First Year · 05", caption: "faceU နဲ့ လူမိုက် :)" }
         ]
     },
     funny: {
         label: "Funny",
         items: [
-            { imgBase: "26", title: "တောသားဘဝ · 01", caption: "ဒီပုံမြင်တိုင်း အခုထိ ရယ်နေရတုန်း။" },
-            { imgBase: "27", title: "တောသားဘဝ · 02", caption: "ဟိုးတုန်းက ရုပ်နဲ့ အခုရုပ်နဲ့ တကယ်ကွာသွားပြီ။" },
-            { imgBase: "28", title: "တောသားဘဝ · 03", caption: "မင်းမွေးနေ့ကျမှ ထုတ်ပြမယ်ဆိုပြီး သိမ်းထားတဲ့ပုံ။" },
-            { imgBase: "29", title: "တောသားဘဝ · 04", caption: "တောသားစတိုင်လ် ဖြစ်နေလည်း ငါ့အတွက်တော့ အချစ်ဆုံးသူငယ်ချင်းပဲ။" },
-            { imgBase: "30", title: "တောသားဘဝ · 05", caption: "ဒီလိုပုံတွေ မရှိရင် သူငယ်ချင်းဘဝက ပျင်းစရာကောင်းနေမှာ။" }
+            { imgBase: "26", title: "တောသားဘဝ · 01", caption: "တောသား ၁" },
+            { imgBase: "27", title: "တောသားဘဝ · 02", caption: "တောသား ၂" },
+            { imgBase: "28", title: "တောသားဘဝ · 03", caption: "အိုးပြဲရဲ့ အကြိုက်ဆုံး တောသားပုံလေး" },
+            { imgBase: "29", title: "တောသားဘဝ · 04", caption: "တောသား ၃" },
+            { imgBase: "30", title: "တောသားဘဝ · 05", caption: "တောသား၄" }
         ]
     }
 };
