@@ -61,3 +61,21 @@
     transform: translateY(-4px);
     border-color: rgba(14, 165, 233, 0.55);
 }
+
+@keyframes paperPeek {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+.envelope-paper {
+    animation: paperPeek 3.2s ease-in-out infinite;
+}
+
+.envelope-wrap:hover .envelope-paper {
+    animation: none;
+    transform: translateY(-16px);
+}

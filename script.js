@@ -1,4 +1,19 @@
 const STORAGE_KEY = "tasm_friend_captions_v2";
+const WISH_STORAGE_KEY = "tasm_friend_wish_card_v3";
+
+const DEFAULT_WISH_CARD = {
+    heading: "Happy Birthday, Brother",
+    message:
+        "ပျော်ရွှင်ဖွယ် မွေးနေ့လေးဖြစ်ပါစေကွာ။\n\n" +
+        "မင်းက ငါ့အတွက်တော့ အကောင်းဆုံးသူငယ်ချင်းထက် အများကြီးပိုတယ်။ ညီအစ်ကိုလိုလည်း မဟုတ်ပေမဲ့ မင်းရဲ့အရာရာကို ငါသိထားသလို၊ ဘယ်သူမှမသိတဲ့ ငါ့ရဲ့လျှို့ဝှက်ချက်ကအစ အိမ်တွင်းရေးအဆုံး၊ အချစ်ရေးပါမကျန် အကုန်သိထားတဲ့ တစ်ဦးတည်းသောသူပဲ။ ၁၁ နှစ်တာ ပေါင်းလာတဲ့အချိန်မှာ ရန်ဖြစ်ဖူးတာ တစ်ခါပဲရှိသေးတာကိုက ငါတို့နှစ်ယောက် ဘယ်လောက်နားလည်မှုရှိလဲဆိုတာ သက်သေပဲ။ ငါတစ်ခုခုပြောတိုင်းလည်း အကုန်လိုက်လျောပေးတတ်တဲ့ မင်းက ငါ့ရဲ့ မရှိမဖြစ် သူစိမ်းနှစ်ယောက်ထဲက တစ်ယောက်ပါ။\n\n" +
+        "မွေးနေ့မှာ ဦးလေးအတွက်လည်း အားကိုးရတဲ့ သားတစ်ယောက် အမြဲဖြစ်ပါစေ။ အရင်တုန်းကလို toxic relationship မျိုးတွေနဲ့လည်း နောက်ထပ်ဘယ်တော့မှ မကြုံရပါစေနဲ့တော့။ ကိုယ့်ကိုယ်ကိုယ် တန်ဖိုးထားပြီး၊ ကိုယ်ကလည်း တန်ဖိုးထားရတဲ့ healthy relationship မျိုး မကြာခင် ပိုင်ဆိုင်နိုင်ပါစေ။ ကိုယ့်ကိုယ်ကိုယ် ယုံကြည်ချက်တွေလည်း ခဏခဏ ပျောက်ဆုံးမနေဘဲ၊ သွားချင်တဲ့ပန်းတိုင်ကို တစ်စိုက်မတ်မတ် ဆက်လျှောက်နိုင်ပါစေ။\n\n" +
+        "နောက်နှစ်တွေမှာလည်း အတူတူ ရယ်မောပြီး ဖြတ်သန်းကြဦးမယ်။ Happy Birthday, brother!\n\n" +
+        "────────────────────\n\n" +
+        "Happy birthday, man.\n\n" +
+        "To me, you’re more than a best friend. Not quite a brother either—just the one person who knows everything about me, from the secrets nobody else hears to family stuff and love life, just like I know every side of you. Eleven years in and we’ve only fought once, and you still indulge me almost every time I ask. Out of the two irreplaceable strangers in my life, you’re one of them.\n\n" +
+        "Wishing you strength to keep being a son Uncle can always lean on. May you never run into toxic relationships like before again—I hope you find a healthy one soon where you value yourself and feel genuinely valued in return. Stop losing faith in yourself so easily, and keep chasing the goals you want with everything you’ve got.\n\n" +
+        "Here’s to more years of stories together. Have a good one."
+};
 
 const memoryData = {
     snap: {
@@ -168,21 +183,30 @@ function showSection(sectionName) {
 
     const homeSec = document.getElementById("section-home");
     const memSec = document.getElementById("section-memory");
+    const cardSec = document.getElementById("section-card");
     const homeBtn = document.getElementById("nav-home");
     const memBtn = document.getElementById("nav-memory");
+    const cardBtn = document.getElementById("nav-card");
+
+    homeSec.classList.add("hidden");
+    memSec.classList.add("hidden");
+    cardSec.classList.add("hidden");
+    homeBtn.classList.remove("active-nav");
+    memBtn.classList.remove("active-nav");
+    cardBtn.classList.remove("active-nav");
 
     if (sectionName === "home") {
         homeSec.classList.remove("hidden");
-        memSec.classList.add("hidden");
         homeBtn.classList.add("active-nav");
-        memBtn.classList.remove("active-nav");
-    } else {
-        homeSec.classList.add("hidden");
+    } else if (sectionName === "memory") {
         memSec.classList.remove("hidden");
         memBtn.classList.add("active-nav");
-        homeBtn.classList.remove("active-nav");
         renderCategoryTabs();
         renderSlide();
+    } else {
+        cardSec.classList.remove("hidden");
+        cardBtn.classList.add("active-nav");
+        renderWishCard();
     }
 }
 
@@ -316,8 +340,69 @@ function nextSlide() {
     renderSlide();
 }
 
+function loadWishCardData() {
+    try {
+        const saved = JSON.parse(localStorage.getItem(WISH_STORAGE_KEY) || "null");
+        return {
+            heading: saved?.heading ?? DEFAULT_WISH_CARD.heading,
+            message: saved?.message ?? DEFAULT_WISH_CARD.message
+        };
+    } catch {
+        return DEFAULT_WISH_CARD;
+    }
+}
+
+function renderWishCard() {
+    const data = loadWishCardData();
+    const headingEl = document.getElementById("wish-card-heading");
+    const msgEl = document.getElementById("wish-card-message");
+    const bgImg = document.getElementById("wish-bg-photo");
+
+    if (headingEl) headingEl.textContent = data.heading;
+    if (msgEl) msgEl.textContent = data.message;
+    if (bgImg && !bgImg.getAttribute("src")) {
+        loadImageFallback(bgImg, "13");
+    }
+}
+
+function openWishCard() {
+    renderWishCard();
+    document.getElementById("wish-card-closed").classList.add("hidden");
+    document.getElementById("wish-card-open").classList.remove("hidden");
+}
+
+function closeWishCard() {
+    document.getElementById("wish-card-open").classList.add("hidden");
+    document.getElementById("wish-card-closed").classList.remove("hidden");
+}
+
+function toggleWishEdit() {
+    const box = document.getElementById("wish-edit-box");
+    if (!box) return;
+    box.classList.toggle("hidden");
+    const data = loadWishCardData();
+    document.getElementById("wish-heading-input").value = data.heading;
+    document.getElementById("wish-message-input").value = data.message;
+}
+
+function saveWishCard() {
+    const heading = document.getElementById("wish-heading-input").value.trim() || DEFAULT_WISH_CARD.heading;
+    const message = document.getElementById("wish-message-input").value.trim() || DEFAULT_WISH_CARD.message;
+
+    try {
+        localStorage.setItem(WISH_STORAGE_KEY, JSON.stringify({ heading, message }));
+    } catch {
+        // Ignore storage quota errors
+    }
+
+    renderWishCard();
+    const savedMsg = document.getElementById("wish-saved-msg");
+    if (savedMsg) savedMsg.classList.remove("hidden");
+}
+
 document.addEventListener("DOMContentLoaded", () => {
     initAudioSource();
     renderCategoryTabs();
     renderSlide();
+    renderWishCard();
 });
